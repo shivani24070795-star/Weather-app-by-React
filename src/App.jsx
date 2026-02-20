@@ -17,6 +17,7 @@ const App = () => {
     
     
     
+        const apiKey = import.meta.env.VITE_WEATHER_API_KEY;
 
     
         const fetchWeather =async (cityName) => {
@@ -25,7 +26,7 @@ const App = () => {
                 setError(null);
 
                 const response = await fetch(
-                    `https://api.openweathermap.org/data/2.5/forecast?q=${cityName}&appid=980d18da4f58ca703469293cd13990f8&units=metric`
+                    `https://api.openweathermap.org/data/2.5/forecast?q=${cityName}&appid=${apiKey}&units=metric`
                     
                 );
                 if(!response.ok){
